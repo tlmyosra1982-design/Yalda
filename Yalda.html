@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#351321">
+<title>The Magic of Yalda | YOSRA</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap');
+
+:root{
+ --wine:#54182e;
+ --ruby:#a52c48;
+ --gold:#c5a16b;
+ --cream:#f8efdf;
+ --ink:#49332e;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% 15%,#774052,#321522 70%,#1d1018);
+ color:var(--ink);
+ font-family:'Cormorant Garamond',Georgia,serif;
+}
+
+.page{
+ width:min(760px,94%);
+ margin:20px auto;
+}
+
+header{
+ text-align:center;
+ color:#f8e9d1;
+ padding:25px 10px 28px;
+}
+
+.brand{
+ color:#d7b779;
+ letter-spacing:8px;
+ font-size:14px;
+}
+
+header h1{
+ font-size:clamp(42px,8vw,66px);
+ font-weight:400;
+ margin:12px 0 0;
+ line-height:1.05;
+}
+
+header p{
+ color:#e7cda5;
+ font-size:17px;
+ letter-spacing:2px;
+ margin:12px 0 0;
+}
+
+.card{
+ background:var(--cream);
+ border:1px solid #c9a76f;
+ border-radius:5px;
+ overflow:hidden;
+ box-shadow:0 20px 60px #16091288;
+ padding:18px 20px 30px;
+}
+
+/* YALDA TABLE PHOTOGRAPH */
+
+.art{
+ position:relative;
+ height:420px;
+ overflow:hidden;
+ background:#381b20;
+}
+
+.yalda-photo{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ object-position:center;
+}
+
+.photo-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+  to bottom,
+  transparent 52%,
+  #261018aa 100%
+ );
+ pointer-events:none;
+}
+
+.art-label{
+ position:absolute;
+ bottom:18px;
+ left:0;
+ width:100%;
+ text-align:center;
+ color:#fff0d6;
+ font-size:13px;
+ letter-spacing:4px;
+ text-shadow:0 2px 8px #230d15;
+}
+
+/* INTRODUCTION */
+
+.intro{
+ padding:27px 12px 10px;
+ text-align:center;
+}
+
+.eyebrow{
+ color:#a17a4c;
+ letter-spacing:4px;
+ font-size:12px;
+}
+
+.intro h2{
+ font-size:34px;
+ font-weight:500;
+ color:#762b40;
+ margin:12px 0;
+}
+
+.intro p{
+ font-size:21px;
+ line-height:1.75;
+ max-width:570px;
+ margin:12px auto;
+ color:#59443d;
+}
+
+.highlight{
+ color:#8d2945;
+ font-style:italic;
+}
+
+/* DECORATIVE DIVIDER */
+
+.rule{
+ width:85px;
+ height:1px;
+ background:#c5a16b;
+ margin:25px auto;
+}
+
+.ornament{
+ text-align:center;
+ color:#b38a54;
+ font-size:21px;
+ letter-spacing:9px;
+ margin:18px 0;
+}
+
+/* MOLANA POEM */
+
+.verse{
+ text-align:center;
+ direction:rtl;
+ color:#67243a;
+ padding:18px 5px 25px;
+}
+
+.verse span{
+ display:block;
+ font-family:'Noto Nastaliq Urdu','IranNastaliq',serif;
+ font-size:clamp(23px,5.5vw,32px);
+ line-height:2.5;
+}
+
+.verse small{
+ display:block;
+ direction:ltr;
+ color:#9c7948;
+ font-family:Georgia,serif;
+ font-size:12px;
+ letter-spacing:4px;
+ margin-top:12px;
+}
+
+/* CLOSING MESSAGE */
+
+.closing{
+ text-align:center;
+ padding:5px 10px;
+}
+
+.closing p{
+ font-size:22px;
+ line-height:1.7;
+ color:#762b40;
+ font-style:italic;
+}
+
+.closing .signature{
+ color:#9b7545;
+ font-size:13px;
+ letter-spacing:5px;
+ font-style:normal;
+}
+
+/* CONTROLS */
+
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ margin:17px 0;
+}
+
+button{
+ border:1px solid #b9945c;
+ border-radius:30px;
+ padding:12px 17px;
+ color:#fff5e3;
+ background:#63253b;
+ font-size:15px;
+ cursor:pointer;
+ font-family:Georgia,serif;
+ transition:.2s;
+}
+
+button.light{
+ background:#f5e8d1;
+ color:#64283d;
+}
+
+button:hover{
+ box-shadow:0 4px 14px #9a6b5140;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+.status{
+ text-align:center;
+ font-size:13px;
+ color:#97764f;
+ min-height:20px;
+ letter-spacing:1px;
+}
+
+/* FOOTER */
+
+footer{
+ text-align:center;
+ color:#e9d3ad;
+ padding:28px 10px 35px;
+ line-height:2;
+}
+
+footer strong{
+ color:#d6b276;
+ letter-spacing:6px;
+}
+
+/* RUBY RAIN */
+
+.rain{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:10;
+}
+
+.falling{
+ position:absolute;
+ top:-35px;
+ animation:fall linear forwards;
+ text-shadow:0 2px 9px #8e263c66;
+}
+
+@keyframes fall{
+ 0%{
+  transform:translateY(-5vh) rotate(0deg);
+  opacity:0;
+ }
+ 10%{opacity:.95}
+ 90%{opacity:.85}
+ 100%{
+  transform:translateY(110vh) rotate(420deg);
+  opacity:0;
+ }
+}
+
+@media(max-width:500px){
+ .page{margin:10px auto}
+ .card{padding:12px}
+ .art{height:330px}
+ .intro h2{font-size:29px}
+ .intro p{font-size:19px}
+ .verse span{font-size:24px}
+ .closing p{font-size:20px}
+ button{padding:11px 13px;font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="rain" id="rain"></div>
+
+<div class="page">
+
+<header>
+ <div class="brand">Y O S R A</div>
+ <h1>The Magic of Yalda</h1>
+ <p>A Persian Night of Poetry, Love & Light</p>
+</header>
+
+<main class="card">
+
+<!-- REAL YALDA TABLE -->
+
+<div class="art">
+
+ <img
+  class="yalda-photo"
+  id="yaldaPhoto"
+  src="https://zaffaron.com/_next/image?q=75&url=https%3A%2F%2Fgivukaorkjkksslrzuum.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fevent-images%2Fyalda-night%2Fhero.jpg&w=1920"
+  alt="Traditional Persian Yalda table with watermelon, pomegranates, nuts and candlelight"
+  onerror="this.onerror=null;this.src='https://www.independentpersian.com/sites/default/files/styles/800x600/public/3524135413541321313.jpg?itok=34N1Lo3N';">
+
+ <div class="photo-overlay"></div>
+
+ <div class="art-label">
+  THE BEAUTY OF PERSIAN TRADITION
+ </div>
+
+</div>
+
+<!-- ENGLISH INTRODUCTION -->
+
+<section class="intro">
+
+ <div class="eyebrow">A NIGHT TO REMEMBER</div>
+
+ <h2>Welcome to Yalda Night</h2>
+
+ <p>
+ Yalda is the magical celebration of the longest night
+ of the year, when families and friends gather to share
+ <span class="highlight">love, laughter, poetry and beautiful memories.</span>
+ </p>
+
+ <p>
+ Around a festive table filled with ruby-red pomegranates,
+ sweet watermelon, nuts and candles, hearts come together
+ to celebrate the warmth of friendship and the promise
+ of a brighter tomorrow.
+ </p>
+
+ <p>
+ It is a night of ancient traditions, beautiful stories
+ and the poetry of Rumi — a reminder that
+ <span class="highlight">even the longest night gives way to light.</span>
+ </p>
+
+</section>
+
+<div class="ornament">✦ ❋ ✦</div>
+
+<!-- MOLANA POEM -->
+
+<div class="verse">
+
+ <span>مرده بدم، زنده شدم</span>
+ <span>گریه بدم، خنده شدم</span>
+ <span>دولت عشق آمد و من</span>
+ <span>دولت پاینده شدم</span>
+
+ <small>RUMI · DIVAN-E SHAMS</small>
+
+</div>
+
+<div class="rule"></div>
+
+<!-- CLOSING -->
+
+<section class="closing">
+
+ <p>
+ May your nights be filled with love,
+ your home with laughter,
+ and your life with endless light.
+ </p>
+
+ <div class="ornament">♥ ✦ ♥</div>
+
+ <p>
+ Happy Yalda Night!
+ </p>
+
+ <div class="signature">
+ Y O S R A
+ </div>
+
+</section>
+
+<!-- VOICE CONTROLS -->
+
+<div class="rule"></div>
+
+<div class="controls">
+
+ <button onclick="readStory()">
+ ▶ Read in English
+ </button>
+
+ <button class="light" onclick="pauseVoice()">
+ Ⅱ Pause
+ </button>
+
+ <button class="light" onclick="resumeVoice()">
+ ▷ Continue
+ </button>
+
+ <button class="light" onclick="stopVoice()">
+ ■ Stop
+ </button>
+
+</div>
+
+<!-- MUSIC AND RAIN -->
+
+<div class="controls">
+
+ <button onclick="toggleMusic()" id="musicButton">
+ ♫ Play Melody
+ </button>
+
+ <button class="light" onclick="toggleRain()" id="rainButton">
+ ✧ Stop Ruby Rain
+ </button>
+
+</div>
+
+<div class="status" id="status">
+ A little Persian magic is waiting for you...
+</div>
+
+</main>
+
+<footer>
+ <div>May love and light always find you.</div>
+ <strong>Y O S R A</strong>
+ <div>A little Persian magic on the longest night.</div>
+</footer>
+
+</div>
+
+<script>
+
+/* ENGLISH VOICE */
+
+let voices=[];
+let englishVoice=null;
+
+function loadVoices(){
+
+ if(!window.speechSynthesis)return;
+
+ voices=speechSynthesis.getVoices();
+
+ englishVoice=
+  voices.find(v=>v.lang==="en-US")||
+  voices.find(v=>v.lang.startsWith("en"))||
+  null;
+}
+
+if("speechSynthesis" in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+const readingText=`
+Welcome to Yalda Night.
+
+Yalda is the magical celebration of the longest night
+of the year, when families and friends gather to share
+love, laughter, poetry and beautiful memories.
+
+Around a festive table filled with ruby-red pomegranates,
+sweet watermelon, nuts and candles, hearts come together
+to celebrate the warmth of friendship and the promise
+of a brighter tomorrow.
+
+It is a night of ancient traditions, beautiful stories
+and the poetry of Rumi, a reminder that even the longest
+night gives way to light.
+
+May your nights be filled with love,
+your home with laughter,
+and your life with endless light.
+
+Happy Yalda Night!
+`;
+
+function readStory(){
+
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support text reading.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(readingText);
+
+ utterance.lang="en-US";
+ utterance.rate=.86;
+ utterance.pitch=1.04;
+ utterance.volume=1;
+
+ if(englishVoice){
+  utterance.voice=englishVoice;
+ }
+
+ utterance.onstart=()=>{
+  document.getElementById("status").textContent=
+  "Reading your Yalda story...";
+ };
+
+ utterance.onend=()=>{
+  document.getElementById("status").textContent=
+  "May your life be filled with light.";
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+function pauseVoice(){
+ if(window.speechSynthesis){
+  speechSynthesis.pause();
+  document.getElementById("status").textContent="Voice paused";
+ }
+}
+
+function resumeVoice(){
+ if(window.speechSynthesis){
+  speechSynthesis.resume();
+  document.getElementById("status").textContent="Reading continues...";
+ }
+}
+
+function stopVoice(){
+ if(window.speechSynthesis){
+  speechSynthesis.cancel();
+  document.getElementById("status").textContent="Voice stopped";
+ }
+}
+
+/* RUBY SEED RAIN */
+
+let rainEnabled=true;
+
+const rain=document.getElementById("rain");
+
+const rubySymbols=[
+ "♥","✦","✧","◆","❋","♦"
+];
+
+const rubyColors=[
+ "#c52c4e",
+ "#e34b62",
+ "#a81739",
+ "#e7b66f",
+ "#f4d8bc"
+];
+
+function makeRain(){
+
+ if(!rainEnabled)return;
+
+ const el=document.createElement("span");
+
+ el.className="falling";
+
+ el.textContent=
+  rubySymbols[Math.floor(Math.random()*rubySymbols.length)];
+
+ el.style.left=Math.random()*100+"vw";
+
+ el.style.fontSize=(10+Math.random()*15)+"px";
+
+ el.style.color=
+  rubyColors[Math.floor(Math.random()*rubyColors.length)];
+
+ el.style.animationDuration=(6+Math.random()*7)+"s";
+
+ rain.appendChild(el);
+
+ setTimeout(()=>{
+  el.remove();
+ },14000);
+}
+
+const rainTimer=setInterval(makeRain,400);
+
+function toggleRain(){
+
+ rainEnabled=!rainEnabled;
+
+ document.getElementById("rainButton").textContent=
+  rainEnabled?"✧ Stop Ruby Rain":"✧ Start Ruby Rain";
+
+ if(!rainEnabled){
+  rain.innerHTML="";
+ }
+}
+
+/* ORIGINAL YALDA MELODY */
+
+let audio=null;
+let melodyTimer=null;
+let playing=false;
+let melodyIndex=0;
+
+const melody=[
+ 392,440,523,440,
+ 392,349,392,440,
+ 523,587,523,440,
+ 392,349,330,349,
+ 392,440,523,587,
+ 523,440,392,349,
+ 330,349,392,440,
+ 392,349,330,294
+];
+
+function playNote(freq){
+
+ if(!audio)return;
+
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+
+ osc.type="sine";
+ osc.frequency.setValueAtTime(freq,audio.currentTime);
+
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+
+ gain.gain.exponentialRampToValueAtTime(
+  .065,audio.currentTime+.06
+ );
+
+ gain.gain.exponentialRampToValueAtTime(
+  .0001,audio.currentTime+.65
+ );
+
+ osc.connect(gain);
+ gain.connect(audio.destination);
+
+ osc.start();
+ osc.stop(audio.currentTime+.68);
+}
+
+function toggleMusic(){
+
+ const btn=document.getElementById("musicButton");
+
+ if(playing){
+
+  playing=false;
+  clearInterval(melodyTimer);
+
+  btn.textContent="♫ Play Melody";
+
+  document.getElementById("status").textContent=
+  "Melody paused";
+
+  return;
+ }
+
+ const AudioContextClass=
+  window.AudioContext||window.webkitAudioContext;
+
+ if(!AudioContextClass){
+  alert("Audio is not supported in this browser.");
+  return;
+ }
+
+ if(!audio){
+  audio=new AudioContextClass();
+ }
+
+ if(audio.state==="suspended"){
+  audio.resume();
+ }
+
+ playing=true;
+
+ btn.textContent="♫ Stop Melody";
+
+ document.getElementById("status").textContent=
+ "Enjoy the Yalda melody...";
+
+ playNote(melody[melodyIndex]);
+
+ melodyIndex=(melodyIndex+1)%melody.length;
+
+ melodyTimer=setInterval(()=>{
+
+  if(!playing)return;
+
+  playNote(melody[melodyIndex]);
+
+  melodyIndex=(melodyIndex+1)%melody.length;
+
+ },620);
+}
+
+</script>
+
+</body>
+</html>
